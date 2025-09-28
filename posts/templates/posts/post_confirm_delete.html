@@ -1,0 +1,9 @@
+{% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'posts/styles/main.css' %}">
+
+<h1>Delete post "{{ object.title }}"?</h1>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+    <a href="{% url 'post_detail' object.pk %}">Cancel</a>
+</form>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+<link rel="stylesheet" type="text/css" href="{% static 'posts/styles/main.css' %}">
+{% block content %}
+<h1>All Posts</h1>
+
+{% if user.is_authenticated %}
+  <p><a href="{% url 'post_create' %}">➕ New Post</a></p>
+{% endif %}
+
+<ul>
+  {% for post in posts %}
+    <li>
+      <a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a>
+      — {{ post.author }}
+    </li>
+  {% empty %}
+    <li>No posts yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
